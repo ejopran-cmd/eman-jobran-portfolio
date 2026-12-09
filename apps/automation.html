@@ -18,4 +18,26 @@ document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click'
 let history=[];function update(){const root=document.getElementById('auto-log');root.replaceChildren();if(!history.length){const m=document.createElement('div');m.className='notice';m.textContent=lang==='ar'?'لا توجد محاولات بعد':'No activity yet';root.append(m)}history.forEach(x=>{const d=document.createElement('div');d.className='app-card';d.textContent=x;root.append(d)})}document.getElementById('auto-submit').onclick=()=>{const text=document.getElementById('auto-text').value.trim();if(!text){document.getElementById('auto-result').textContent=lang==='ar'?'أدخلي وصفًا أولًا':'Enter a description first';return}const v=text.toLowerCase();let type=/(موقع|صفحة|محتوى|website|content|page)/.test(v)?['إدارة المحتوى','Content operations']:/(فاتورة|دفع|مالي|invoice|payment)/.test(v)?['العمليات المالية','Finance operations']:/(موعد|اجتماع|meeting|appointment)/.test(v)?['تنسيق المواعيد','Scheduling']:['مراجعة عامة','General review'];const result=(lang==='ar'?'التصنيف المقترح: ':'Suggested category: ')+(lang==='ar'?type[0]:type[1]);document.getElementById('auto-result').textContent=result;history.unshift(result+' · '+text.slice(0,35));update();};
 changeLang(lang);if(typeof update==='function')update();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
-</script></body></html>
+</script><a href="../request.html?source=mobile-app&project=automation" style="position:fixed;z-index:50;left:16px;bottom:92px;background:#fff;color:#152b35;border:1px solid #bed0d2;box-shadow:0 8px 24px #0002;border-radius:999px;padding:11px 14px;font:800 12px Tajawal,Arial;text-decoration:none">طلب مشروع مشابه ↗</a>
+<style>
+html.ej-in-frame,html.ej-in-frame body{overflow-y:hidden;scrollbar-width:none}
+html.ej-in-frame::-webkit-scrollbar,html.ej-in-frame body::-webkit-scrollbar{display:none}
+@media(max-width:470px){html.ej-in-frame .nav-bottom{position:absolute}}
+</style>
+<script>
+(function(){
+  if(window.parent===window)return;
+  document.documentElement.classList.add('ej-in-frame');
+  const report=function(){
+    const d=document.documentElement,b=document.body;
+    const height=Math.max(d.scrollHeight,b?.scrollHeight||0);
+    if(height>0)window.parent.postMessage({type:'ej:app-resize',height:height},location.origin);
+  };
+  window.addEventListener('load',report);
+  window.addEventListener('resize',report);
+  if('ResizeObserver' in window){const obs=new ResizeObserver(report);obs.observe(document.body);}
+  document.addEventListener('click',()=>requestAnimationFrame(report));
+  setTimeout(report,200);setTimeout(report,850);
+})();
+</script>
+</body></html>

@@ -18,4 +18,26 @@ document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click'
 const services=[['طلب مستند','Document request','مستندات ونماذج','Documents & forms'],['حجز موعد','Appointment booking','الزيارات والاجتماعات','Visits & meetings'],['الدعم الفني','Technical support','دعم الأنظمة والخدمات','System assistance'],['دليل الموظفين','Staff directory','دليل تواصل توضيحي','Sample contacts']];function update(){const q=document.getElementById('gov-search').value.toLowerCase().trim();const root=document.getElementById('gov-results');root.replaceChildren();services.filter(x=>x[0].includes(q)||x[1].toLowerCase().includes(q)).forEach(s=>{const b=document.createElement('button');b.className='app-card';b.textContent=lang==='ar'?s[0]:s[1];b.onclick=()=>{document.getElementById('gov-detail').textContent=(lang==='ar'?s[2]:s[3])};root.appendChild(b)})}document.getElementById('gov-search').oninput=update;document.getElementById('gov-submit').onclick=()=>{const v=document.getElementById('gov-date').value;document.getElementById('gov-feedback').textContent=v?(lang==='ar'?'تم إنشاء حجز تجريبي بتاريخ ':'Demo booking created for ')+v:(lang==='ar'?'اختاري التاريخ أولًا':'Please select a date first')};
 changeLang(lang);if(typeof update==='function')update();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
-</script></body></html>
+</script><a href="../request.html?source=mobile-app&project=governance" style="position:fixed;z-index:50;left:16px;bottom:92px;background:#fff;color:#152b35;border:1px solid #bed0d2;box-shadow:0 8px 24px #0002;border-radius:999px;padding:11px 14px;font:800 12px Tajawal,Arial;text-decoration:none">طلب مشروع مشابه ↗</a>
+<style>
+html.ej-in-frame,html.ej-in-frame body{overflow-y:hidden;scrollbar-width:none}
+html.ej-in-frame::-webkit-scrollbar,html.ej-in-frame body::-webkit-scrollbar{display:none}
+@media(max-width:470px){html.ej-in-frame .nav-bottom{position:absolute}}
+</style>
+<script>
+(function(){
+  if(window.parent===window)return;
+  document.documentElement.classList.add('ej-in-frame');
+  const report=function(){
+    const d=document.documentElement,b=document.body;
+    const height=Math.max(d.scrollHeight,b?.scrollHeight||0);
+    if(height>0)window.parent.postMessage({type:'ej:app-resize',height:height},location.origin);
+  };
+  window.addEventListener('load',report);
+  window.addEventListener('resize',report);
+  if('ResizeObserver' in window){const obs=new ResizeObserver(report);obs.observe(document.body);}
+  document.addEventListener('click',()=>requestAnimationFrame(report));
+  setTimeout(report,200);setTimeout(report,850);
+})();
+</script>
+</body></html>

@@ -18,4 +18,26 @@ document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click'
 let request=null;document.getElementById('prod-submit').onclick=()=>{const title=document.getElementById('prod-title').value.trim();const detail=document.getElementById('prod-detail').value.trim();if(!title||!detail){document.getElementById('prod-feedback').textContent=lang==='ar'?'يرجى تعبئة العنوان والتفاصيل':'Enter a title and details';return}request={title,detail,service:document.getElementById('prod-service').value,id:'DEMO-'+String(Math.floor(Math.random()*9000)+1000)};document.getElementById('prod-feedback').textContent=(lang==='ar'?'تم إنشاء طلب تجريبي رقم ':'Demo request created: ')+request.id;update();};function update(){const r=document.getElementById('request-board');r.replaceChildren();const n=document.createElement('div');n.className='notice';if(request){const h=document.createElement('strong');h.textContent=request.title+' — '+request.id;const p=document.createElement('p');p.textContent=lang==='ar'?'الحالة: قيد المراجعة (تجريبي)':'Status: Under review (demo)';n.append(h,p)}else{n.textContent=lang==='ar'?'لم يتم إنشاء طلب بعد':'No demo request yet'}r.appendChild(n)}
 changeLang(lang);if(typeof update==='function')update();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
-</script></body></html>
+</script><a href="../request.html?source=mobile-app&project=product" style="position:fixed;z-index:50;left:16px;bottom:92px;background:#fff;color:#152b35;border:1px solid #bed0d2;box-shadow:0 8px 24px #0002;border-radius:999px;padding:11px 14px;font:800 12px Tajawal,Arial;text-decoration:none">طلب مشروع مشابه ↗</a>
+<style>
+html.ej-in-frame,html.ej-in-frame body{overflow-y:hidden;scrollbar-width:none}
+html.ej-in-frame::-webkit-scrollbar,html.ej-in-frame body::-webkit-scrollbar{display:none}
+@media(max-width:470px){html.ej-in-frame .nav-bottom{position:absolute}}
+</style>
+<script>
+(function(){
+  if(window.parent===window)return;
+  document.documentElement.classList.add('ej-in-frame');
+  const report=function(){
+    const d=document.documentElement,b=document.body;
+    const height=Math.max(d.scrollHeight,b?.scrollHeight||0);
+    if(height>0)window.parent.postMessage({type:'ej:app-resize',height:height},location.origin);
+  };
+  window.addEventListener('load',report);
+  window.addEventListener('resize',report);
+  if('ResizeObserver' in window){const obs=new ResizeObserver(report);obs.observe(document.body);}
+  document.addEventListener('click',()=>requestAnimationFrame(report));
+  setTimeout(report,200);setTimeout(report,850);
+})();
+</script>
+</body></html>
